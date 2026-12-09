@@ -11,17 +11,39 @@ import {
   DialogDescription,
 } from "@/components/ui/dialog"
 import { RegistrationSectionHallim } from "@/components/registration-section-hallim"
+import { DecemberEventModalHallim } from "@/components/december-event-modal-hallim"
 import { CheckCircle2, AlertCircle, Plus, ChevronDown, Phone, MessageSquare, Smartphone, Clock, MapPin, Eye, Sparkles, Gift, Zap, Coffee, X } from "lucide-react"
 
-/* ─── 슬라이드쇼 이미지 목록 ─── */
-const HERO_IMAGES = [
-  "/images/히어로11.png",
-  "/images/히어로22.png",
-  "/images/히어로333.png",
-  "/images/히어로44.png",
+/* ─── 슬라이드쇼 이미지 목록 (1번: 12월 이벤트 고정 노출) ─── */
+const HERO_SLIDES = [
+  {
+    src: "/images/hallim-dec-event.jpg",
+    alt: "마인드휘트니스 한림점 12월 이벤트 헬스 10개월 199,000원",
+    isPromo: true,
+  },
+  {
+    src: "/images/히어로11.png",
+    alt: "슬라이드 배경 2",
+    isPromo: false,
+  },
+  {
+    src: "/images/히어로22.png",
+    alt: "슬라이드 배경 3",
+    isPromo: false,
+  },
+  {
+    src: "/images/히어로333.png",
+    alt: "슬라이드 배경 4",
+    isPromo: false,
+  },
+  {
+    src: "/images/히어로44.png",
+    alt: "슬라이드 배경 5",
+    isPromo: false,
+  },
 ]
 
-const SLIDE_DURATION = 1500
+const SLIDE_DURATION = 2000
 
 /* ─── Scroll Reveal Hook ─── */
 function useScrollReveal(threshold = 0.18) {
@@ -151,6 +173,7 @@ export function CareMembershipHallimLanding() {
   const [isFormOpen, setIsFormOpen] = useState(false)
   const [isDetailsOpen, setIsDetailsOpen] = useState(false)
   const [isMassagePriceOpen, setIsMassagePriceOpen] = useState(false)
+  const [isEventBookingOpen, setIsEventBookingOpen] = useState(false)
 
   const sec1 = useScrollReveal()
   const sec2 = useScrollReveal()
@@ -164,7 +187,7 @@ export function CareMembershipHallimLanding() {
   /* ─── 슬라이드 이동 ─── */
   const goToSlide = useCallback(
     (index: number) => {
-      if (isTransitioning) return
+      if (isTransitioning || index === currentSlide) return
       setIsTransitioning(true)
       setPrevSlide(currentSlide)
       setCurrentSlide(index)
@@ -174,27 +197,39 @@ export function CareMembershipHallimLanding() {
   )
 
   const nextSlide = useCallback(() => {
-    goToSlide((currentSlide + 1) % HERO_IMAGES.length)
+    goToSlide((currentSlide + 1) % HERO_SLIDES.length)
   }, [currentSlide, goToSlide])
 
   const prevSlideBtn = useCallback(() => {
-    goToSlide((currentSlide - 1 + HERO_IMAGES.length) % HERO_IMAGES.length)
+    goToSlide((currentSlide - 1 + HERO_SLIDES.length) % HERO_SLIDES.length)
   }, [currentSlide, goToSlide])
 
   useEffect(() => {
-    const timer = setInterval(nextSlide, SLIDE_DURATION)
-    return () => clearInterval(timer)
-  }, [nextSlide])
+    const timer = setTimeout(nextSlide, SLIDE_DURATION)
+    return () => clearTimeout(timer)
+  }, [currentSlide, nextSlide])
 
   useEffect(() => {
     const t = setTimeout(() => setTextVisible(true), 300)
     return () => clearTimeout(t)
   }, [])
 
-  const handleCtaClick = (type: 'care' | 'massage' = 'care') => {
+  const isPromoSlide = HERO_SLIDES[currentSlide]?.isPromo ?? false
+
+  const generateEventId = () =>
+    typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
+      ? crypto.randomUUID()
+      : `${Date.now()}-${Math.random().toString(36).slice(2)}`
+
+  const handleCtaClick = (type: 'care' | 'massage' | 'dec-promo' = 'care') => {
     // ── 메타 이벤트: 연락처 보기 CTA 클릭 시 Contact 이벤트 전송 ──
-    const eventId = crypto.randomUUID();
-    const contentName = type === 'massage' ? '패시브 마사지 상담' : '케어멤버십 상담';
+    const eventId = generateEventId();
+    const contentName =
+      type === 'dec-promo'
+        ? '12월 이벤트 상담'
+        : type === 'massage'
+          ? '패시브 마사지 상담'
+          : '케어멤버십 상담';
     // 클라이언트 사이드 (브라우저 픽셀)
     if (typeof window !== 'undefined' && (window as any).fbq) {
       (window as any).fbq('track', 'Contact', { content_name: contentName }, { eventID: eventId });
@@ -216,7 +251,7 @@ export function CareMembershipHallimLanding() {
 
   const handleOpenRegistrationFromDetails = () => {
     // ── 메타 이벤트: 상세 팝업 내 CTA 클릭 시 Contact 이벤트 전송 ──
-    const eventId = crypto.randomUUID();
+    const eventId = generateEventId();
     if (typeof window !== 'undefined' && (window as any).fbq) {
       (window as any).fbq('track', 'Contact', {}, { eventID: eventId });
     }
@@ -235,6 +270,49 @@ export function CareMembershipHallimLanding() {
     setTimeout(() => setIsFormOpen(true), 300)
   }
 
+  const scrollToDecemberEvent = () => {
+    document.getElementById('december-event-section')?.scrollIntoView({ behavior: 'smooth' })
+  }
+
+  const renderSlideImage = (slide: (typeof HERO_SLIDES)[number], interactive = true) => {
+    if (slide.isPromo) {
+      return (
+        <div className="cm-hero__promo-wrap">
+          <img
+            src={slide.src}
+            alt=""
+            aria-hidden="true"
+            className="cm-hero__promo-bg"
+          />
+          <img
+            src={slide.src}
+            alt={slide.alt}
+            className="cm-hero__promo-img"
+          />
+          <button
+            type="button"
+            onClick={interactive ? scrollToDecemberEvent : undefined}
+            tabIndex={interactive ? 0 : -1}
+            className={`cm-hero__promo-cta ${interactive ? "" : "pointer-events-none"}`}
+            aria-label="12월 이벤트 상담 예약하기 섹션으로 이동"
+          >
+            <span>상담 예약하기</span>
+            <ChevronDown className="w-5 h-5" />
+          </button>
+        </div>
+      )
+    }
+    return (
+      <Image
+        src={slide.src}
+        alt={slide.alt}
+        fill
+        style={{ objectFit: "cover", objectPosition: "center" }}
+        priority
+      />
+    )
+  }
+
   return (
     <div className="cm-landing">
 
@@ -242,16 +320,19 @@ export function CareMembershipHallimLanding() {
       <section className="cm-hero" aria-label="메인 히어로 섹션">
         <div className="cm-hero__slides">
           {prevSlide !== null && (
-            <div className="cm-hero__slide cm-hero__slide--exit" key={`prev-${prevSlide}`}>
-              <Image src={HERO_IMAGES[prevSlide]} alt={`슬라이드 배경 ${prevSlide + 1}`} fill style={{ objectFit: "cover", objectPosition: "center" }} priority />
+            <div className="cm-hero__slide cm-hero__slide--exit pointer-events-none" key={`prev-${prevSlide}`}>
+              {renderSlideImage(HERO_SLIDES[prevSlide], false)}
             </div>
           )}
           <div className="cm-hero__slide cm-hero__slide--active" key={`current-${currentSlide}`}>
-            <Image src={HERO_IMAGES[currentSlide]} alt={`슬라이드 배경 ${currentSlide + 1}`} fill style={{ objectFit: "cover", objectPosition: "center" }} priority />
+            {renderSlideImage(HERO_SLIDES[currentSlide], true)}
           </div>
         </div>
 
-        <div className="cm-hero__overlay" />
+        <div
+          className="cm-hero__overlay transition-opacity duration-700"
+          style={{ opacity: isPromoSlide ? 0 : 1, pointerEvents: "none" }}
+        />
 
         <button className="cm-hero__arrow cm-hero__arrow--prev" onClick={prevSlideBtn} aria-label="이전 슬라이드">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="15 18 9 12 15 6" /></svg>
@@ -260,7 +341,10 @@ export function CareMembershipHallimLanding() {
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="9 18 15 12 9 6" /></svg>
         </button>
 
-        <div className={`cm-hero__content ${textVisible ? "cm-hero__content--visible" : ""}`}>
+        <div
+          className={`cm-hero__content ${textVisible && !isPromoSlide ? "cm-hero__content--visible" : "pointer-events-none"}`}
+          aria-hidden={isPromoSlide}
+        >
           <div className="cm-hero__badge"><span>MIND FITNESS</span></div>
           <p className="cm-hero__subtitle">마인드의 케어멤버십</p>
           <h1 className="cm-hero__title" style={{ marginBottom: "16px" }}>MIND<br />FITNESS</h1>
@@ -272,7 +356,7 @@ export function CareMembershipHallimLanding() {
           </div>
           {/* ═══ HERO NAVIGATION TAB MENU ═══ */}
           <div className="mt-8 flex items-center justify-center w-full px-2">
-            <nav 
+            <nav
               className="inline-flex items-center justify-center gap-2 sm:gap-5 py-2 select-none"
               aria-label="섹션 바로가기 탭 메뉴"
             >
@@ -306,7 +390,7 @@ export function CareMembershipHallimLanding() {
         </div>
 
         <div className="cm-hero__dots" role="tablist" aria-label="슬라이드 인디케이터">
-          {HERO_IMAGES.map((_, i) => (
+          {HERO_SLIDES.map((_, i) => (
             <button key={i} className={`cm-hero__dot ${i === currentSlide ? "cm-hero__dot--active" : ""}`} onClick={() => goToSlide(i)} aria-label={`슬라이드 ${i + 1}`} role="tab" aria-selected={i === currentSlide} />
           ))}
         </div>
@@ -354,8 +438,8 @@ export function CareMembershipHallimLanding() {
                     sizes="(max-width: 768px) 100vw, 50vw"
                   />
                   {/* 이미지 위 태그 배지 */}
-                  <div className="cm-target-row__image-tag" style={{ 
-                    borderColor: item.tagColor, 
+                  <div className="cm-target-row__image-tag" style={{
+                    borderColor: item.tagColor,
                     color: item.tagColor === "#7a8fa6" ? "#ffffff" : item.tagColor,
                     backgroundColor: "rgba(0,0,0,0.4)",
                     textShadow: "0 2px 4px rgba(0,0,0,0.8)"
@@ -532,13 +616,42 @@ export function CareMembershipHallimLanding() {
         </div>
       </section>
 
+      {/* ═══ 12월 특별 이벤트 섹션 (패시브스트래칭 하단) ═══ */}
+      <section
+        id="december-event-section"
+        className="w-full bg-[#0e1015] py-12 sm:py-20 border-t border-white/10"
+        aria-label="왜 마인드피트니스 한림점일까요"
+      >
+        <div className="max-w-6xl mx-auto px-4 sm:px-6">
+          <div className="w-full overflow-hidden rounded-2xl shadow-[0_20px_50px_rgba(0,0,0,0.6)] border border-white/10">
+            <img
+              src="/images/hallim-why-mindfitness.jpg"
+              alt="왜, 마인드피트니스 한림점일까요? 웨이트존, 유산소존, 샤워 어메니티, 무료 주차, 프라이빗 스트레칭존, 반신욕기, 제주 서쪽 최대 규모"
+              className="w-full h-auto block"
+            />
+          </div>
+
+          {/* 이미지 하단 상담 예약하기 CTA 버튼 */}
+          <div className="mt-8 sm:mt-12 flex justify-center">
+            <button
+              type="button"
+              onClick={() => setIsEventBookingOpen(true)}
+              className="w-full sm:w-auto min-w-[260px] sm:min-w-[340px] py-4 sm:py-5 px-8 sm:px-12 rounded-full bg-gradient-to-r from-[#ff5e00] to-[#e04300] hover:brightness-110 text-white font-extrabold text-base sm:text-xl tracking-wide shadow-[0_12px_32px_rgba(255,90,0,0.45)] transition-all duration-200 hover:-translate-y-0.5 hover:scale-[1.02] active:scale-[0.98] cursor-pointer flex items-center justify-center gap-2 border border-white/25"
+            >
+              <span>상담 예약하기</span>
+              <span>&rarr;</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
       {/* ═══ EXPERT PROFILE SECTION ═══ */}
       <section className="cm-expert" aria-label="프로그램 개발 및 교육 책임자">
         <div className="cm-expert__container">
           <div className="cm-expert__header">
             <p className="cm-expert__header-en">EXPERT PROFILE</p>
             <h2 className="cm-expert__title">
-              케어 멤버십 프로그램 개발 및<br/>
+              케어 멤버십 프로그램 개발 및<br />
               <span>교육 총괄 책임코치</span>
             </h2>
             <div className="cm-expert__line" />
@@ -546,17 +659,17 @@ export function CareMembershipHallimLanding() {
 
           <div className="cm-expert__content">
             <div className="cm-expert__image">
-              <Image 
-                src="/images/이서진이사님사진.jpg" 
-                alt="이서진 교육 이사" 
-                fill 
+              <Image
+                src="/images/이서진이사님사진.jpg"
+                alt="이서진 교육 이사"
+                fill
                 style={{ objectFit: "cover", objectPosition: "center top" }}
               />
             </div>
 
             <div className="cm-expert__info">
               <h3 className="cm-expert__name">이서진 <span>이사</span></h3>
-              
+
               <div className="cm-expert__career">
                 <div className="cm-expert__group">
                   <h4>주요 직책 및 경력</h4>
@@ -596,7 +709,7 @@ export function CareMembershipHallimLanding() {
 
       {/* ═══ CONSULTATION CONTACT MODAL ═══ */}
       <Dialog open={isFormOpen} onOpenChange={setIsFormOpen}>
-        <DialogContent showCloseButton={false} className="bg-[#171717] border border-[#333] text-white sm:max-w-md p-6 sm:p-8 rounded-3xl shadow-2xl relative">
+        <DialogContent showCloseButton={false} className="bg-[#171717] border border-[#333] text-white sm:max-w-md p-6 sm:p-8 rounded-3xl shadow-2xl z-[100] max-h-[90vh] overflow-y-auto">
           {/* 오른쪽 상단 X 닫기 버튼 */}
           <button
             type="button"
@@ -612,7 +725,7 @@ export function CareMembershipHallimLanding() {
             <div className="border border-[#c8a96e] text-[#c8a96e] px-4 py-1 rounded-full text-xs font-bold mb-4 tracking-wider">
               CONSULTATION CONTACT
             </div>
-            
+
             {/* 제목 */}
             <DialogTitle className="text-2xl font-bold text-white mb-2">
               상담 가능 연락처
@@ -620,14 +733,14 @@ export function CareMembershipHallimLanding() {
             <DialogDescription className="text-gray-400 text-sm mb-6 text-center">
               전화 연결 및 문자 상담을 바로 이용하실 수 있습니다.
             </DialogDescription>
-            
+
             {/* 전화번호 박스 */}
             <div className="w-full bg-[#202020] rounded-2xl p-5 mb-6 flex flex-col items-center border border-white/5">
               <span className="text-gray-400 text-xs mb-2">상담 가능 전화번호</span>
               <span className="text-[#c8a96e] text-3xl font-extrabold tracking-widest mb-5">
                 010-9970-0432
               </span>
-              
+
               <div className="flex w-full gap-3 mb-4">
                 <a href="tel:010-9970-0432" className="flex-1 bg-[#c8a96e] text-black font-bold py-3 rounded-xl flex items-center justify-center gap-2 hover:bg-[#b59863] transition-colors">
                   <Phone className="w-4 h-4" /> 전화 연결
@@ -650,7 +763,7 @@ export function CareMembershipHallimLanding() {
               </div>
               <span className="font-bold text-white">평일 09:00 ~ 21:00</span>
             </div>
-            
+
             {/* 하단 링크 */}
             <div className="w-full flex flex-col gap-2 mt-2">
               <div className="flex items-center gap-1.5 text-gray-400 text-xs mb-1">
@@ -658,15 +771,15 @@ export function CareMembershipHallimLanding() {
                 마인드휘트니스 한림점 지도 및 시설 안내
               </div>
               <div className="flex w-full gap-3">
-                <a 
-                  href="https://map.naver.com/p/search/%EB%A7%88%EC%9D%B8%EB%93%9C%ED%9C%98%ED%8A%B8%EB%8B%88%EC%8A%A4/place/1549272067?c=15.00,0,0,0,dh&placePath=/home?bk_query=%EB%A7%88%EC%9D%B8%EB%93%9C%ED%9C%98%ED%8A%B8%EB%8B%88%EC%8A%A4" 
+                <a
+                  href="https://map.naver.com/p/search/%EB%A7%88%EC%9D%B8%EB%93%9C%ED%9C%98%ED%8A%B8%EB%8B%88%EC%8A%A4/place/1549272067?c=15.00,0,0,0,dh&placePath=/home?bk_query=%EB%A7%88%EC%9D%B8%EB%93%9C%ED%9C%98%ED%8A%B8%EB%8B%88%EC%8A%A4"
                   target="_blank" rel="noreferrer"
                   className="flex-1 bg-[#c8a96e] text-black font-bold py-3.5 rounded-xl flex items-center justify-center gap-2 hover:bg-[#b59863] transition-colors text-sm"
                 >
                   <MapPin className="w-4 h-4" /> 지점위치 보기
                 </a>
-                <a 
-                  href="https://map.naver.com/p/search/%EB%A7%88%EC%9D%B8%EB%93%9C%ED%9C%98%ED%8A%B8%EB%8B%88%EC%8A%A4/place/1549272067?c=15.00,0,0,0,dh&placePath=/photo?bk_query=%EB%A7%88%EC%9D%B8%EB%93%9C%ED%9C%98%ED%8A%B8%EB%8B%88%EC%8A%A4" 
+                <a
+                  href="https://map.naver.com/p/search/%EB%A7%88%EC%9D%B8%EB%93%9C%ED%9C%98%ED%8A%B8%EB%8B%88%EC%8A%A4/place/1549272067?c=15.00,0,0,0,dh&placePath=/photo?bk_query=%EB%A7%88%EC%9D%B8%EB%93%9C%ED%9C%98%ED%8A%B8%EB%8B%88%EC%8A%A4"
                   target="_blank" rel="noreferrer"
                   className="flex-1 bg-[#c8a96e] text-black font-bold py-3.5 rounded-xl flex items-center justify-center gap-2 hover:bg-[#b59863] transition-colors text-sm"
                 >
@@ -699,7 +812,7 @@ export function CareMembershipHallimLanding() {
               합리적인 가격으로 프리미엄 케어를 경험하세요
             </DialogDescription>
           </div>
-          
+
           <div className="p-6 sm:p-8 space-y-8 bg-white">
             {/* 멤버십 회원권 */}
             <div className="bg-white rounded-xl border border-slate-200 overflow-hidden shadow-sm">
@@ -767,10 +880,10 @@ export function CareMembershipHallimLanding() {
               <p>· 특별 할인가 상품으로 휴회 및 양도가 불가하오니 이 점 양해 부탁드립니다.</p>
             </div>
           </div>
-          
+
           {/* 하단 고정 액션 버튼 */}
           <div className="sticky bottom-0 bg-white border-t border-slate-200 p-4 sm:p-6 rounded-b-2xl shadow-[0_-10px_30px_rgba(0,0,0,0.05)]">
-            <button 
+            <button
               type="button"
               onClick={handleOpenRegistrationFromDetails}
               className="w-full bg-orange-500 hover:bg-orange-600 text-white font-extrabold py-4 rounded-xl text-lg sm:text-xl transition-colors flex items-center justify-center gap-2 shadow-lg shadow-orange-500/30"
@@ -889,6 +1002,12 @@ export function CareMembershipHallimLanding() {
           </div>
         </DialogContent>
       </Dialog>
+
+      {/* ═══ 12월 이벤트 개인정보 입력 상담 예약 모달 (구글 시트 연동 준비) ═══ */}
+      <DecemberEventModalHallim
+        isOpen={isEventBookingOpen}
+        onClose={() => setIsEventBookingOpen(false)}
+      />
     </div>
   )
 }
