@@ -166,7 +166,7 @@ export function RegistrationSectionHallim({
                   <option value="">선택해주세요</option>
                   <option value="1개월 5회 케어PT(19만원/월)">1개월 5회 케어PT(19만원/월)</option>
                   <option value="3개월 15회 케어PT(15만원/월)">3개월 15회 케어PT(15만원/월)</option>
-                  <option value="6개월 45회 케어PT(11만5천원/월)">6개월 45회 케어PT(11만5천원/월)</option>
+                  <option value="6개월 30회 케어PT(11만5천원/월)">6개월 30회 케어PT(11만5천원/월)</option>
                 </select>
               </div>
 

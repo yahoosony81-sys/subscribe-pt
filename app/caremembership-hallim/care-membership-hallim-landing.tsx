@@ -835,7 +835,7 @@ export function CareMembershipHallimLanding() {
                   </div>
                 </div>
                 <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-1">
-                  <span className="font-semibold text-slate-800 text-base">6개월 45회 케어PT</span>
+                  <span className="font-semibold text-slate-800 text-base">6개월 30회 케어PT</span>
                   <div className="text-left sm:text-right">
                     <div className="font-bold text-[#c8a96e] text-lg">총 690,000원</div>
                     <div className="text-sm text-slate-500 font-medium">월 115,000원</div>
