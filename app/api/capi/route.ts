@@ -6,7 +6,7 @@ export const runtime = 'edge';
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
-    const { eventName, pathname, phone, name, eventSourceUrl, eventId } = body;
+    const { eventName, pathname, phone, name, eventSourceUrl, eventId, customData } = body;
 
     if (!eventName || !pathname) {
       return NextResponse.json({ error: 'Missing required fields' }, { status: 400 });
@@ -34,6 +34,7 @@ export async function POST(request: NextRequest) {
       name,
       fbp,
       fbc,
+      customData,
     });
 
     return NextResponse.json({ success: true });

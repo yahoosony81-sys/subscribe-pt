@@ -32,6 +32,13 @@ export type BranchPixelInfo = {
 
 export const BRANCH_PIXELS: BranchPixelInfo[] = [
   {
+    // 새 데이터 세트 (10주년 이벤트). GTM-5VB56Q69 에는 예전 한림점 픽셀이 들어 있어 이 경로에서는 GTM을 켜지 않습니다.
+    pixelId: '1494750866180622',
+    nameKo: '마인드휘트니스 온라인',
+    code: 'online',
+    urlPrefixes: ['/10th-event'],
+  },
+  {
     pixelId: '931401023110366',
     nameKo: '한림점',
     code: 'hl',

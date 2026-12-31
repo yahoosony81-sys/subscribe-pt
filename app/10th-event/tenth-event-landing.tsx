@@ -132,21 +132,23 @@ export function TenthEventLanding() {
       return
     }
 
-    // 브라우저 픽셀과 CAPI에 같은 eventId를 보내 한 건으로 집계되게 합니다.
+    // 신청 전송이 끝난 뒤에만 Lead를 보냅니다. 브라우저와 서버가 같은 eventId를 써서 한 건으로 집계됩니다.
+    // 개인정보 동의 문구에 메타 제공이 없으므로 이름과 전화번호는 메타로 보내지 않습니다.
     const eventId = crypto.randomUUID()
-    ;(window as FbqWindow).fbq?.("track", "SubmitApplication", { content_name: `10주년 이벤트 ${picked.name}` }, { eventID: eventId })
+    const leadData = { content_name: "헬스 10개월 199000원", branch: picked.name }
+    ;(window as FbqWindow).fbq?.("track", "Lead", leadData, { eventID: eventId })
     fetch("/api/capi", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
+      keepalive: true,
       body: JSON.stringify({
-        eventName: "SubmitApplication",
+        eventName: "Lead",
         pathname: window.location.pathname,
         eventSourceUrl: window.location.href,
-        phone,
-        name: name.trim(),
         eventId,
+        customData: leadData,
       }),
-    }).catch((err) => console.error("[CAPI] SubmitApplication 오류:", err))
+    }).catch((err) => console.error("[CAPI] Lead 오류:", err))
 
     setSending(false)
     setTried(false)

@@ -17,6 +17,7 @@ export type BranchConfig = {
 //    4. proxy.ts matcher 배열에 경로 추가
 // ──────────────────────────────────────────────────────────────
 const TOKEN_MAP: Array<{ prefixes: string[]; tokenEnvKey: string; name: string }> = [
+  { prefixes: ['/10th-event'], tokenEnvKey: 'ONLINE_ACCESS_TOKEN', name: '마인드휘트니스 온라인' },
   { prefixes: ['/hl-', '/caremembership-hallim', '/jm-reset', '/recruit-jeju'], tokenEnvKey: 'HL_ACCESS_TOKEN', name: '한림점' },
   { prefixes: ['/nh-', '/caremembership-jejusi'], tokenEnvKey: 'NH_ACCESS_TOKEN', name: '노형점' },
   { prefixes: ['/dn-', '/promo-bodychallenge', '/donam-july-promo'], tokenEnvKey: 'DN_ACCESS_TOKEN', name: '도남점' },
@@ -138,6 +139,7 @@ export async function sendCustomEventCAPI({
   name,
   fbp,
   fbc,
+  customData,
 }: {
   config: BranchConfig;
   eventName: string;
@@ -149,6 +151,7 @@ export async function sendCustomEventCAPI({
   name?: string;
   fbp?: string;
   fbc?: string;
+  customData?: Record<string, string>;
 }): Promise<void> {
   const { pixelId, accessToken, branchName } = config;
 
@@ -194,6 +197,7 @@ export async function sendCustomEventCAPI({
           ...(fbp ? { fbp } : {}),
           ...(fbc ? { fbc } : {}),
         },
+        ...(customData ? { custom_data: customData } : {}),
       },
     ],
   };
