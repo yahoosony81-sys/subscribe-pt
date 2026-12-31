@@ -185,8 +185,9 @@ export function TenthEventLanding() {
               <dt>이벤트</dt><dd>{OFFER}</dd>
             </dl>
             {picked.tel && <a className="te-callnow" href={`tel:${picked.tel.replace(/-/g, "")}`}>지금 바로 전화하기 {picked.tel}</a>}
-            <a className="te-place" href={placeUrl(picked.place)} target="_blank" rel="noopener noreferrer">
-              {picked.name} 위치·사진 보기 <span>네이버 플레이스</span>
+            <a className="te-place" aria-label={`${picked.name} 위치보기, 네이버 플레이스 새 창`} href={placeUrl(picked.place)} target="_blank" rel="noopener noreferrer">
+              <svg aria-hidden="true" width="18" height="22" viewBox="0 0 24 30"><path d="M12 1C6 1 1.5 5.4 1.5 11.2 1.5 18.6 12 29 12 29s10.5-10.4 10.5-17.8C22.5 5.4 18 1 12 1Z" fill="currentColor" /><circle cx="12" cy="11" r="4" fill="#fff" /></svg>
+              {picked.pin} 위치보기
             </a>
           </div>
         ) : (
@@ -224,8 +225,9 @@ export function TenthEventLanding() {
               </figure>
             )}
             {picked && (
-              <a className="te-place" href={placeUrl(picked.place)} target="_blank" rel="noopener noreferrer">
-                {picked.name} 위치·사진 보기 <span>네이버 플레이스</span>
+              <a className="te-place" aria-label={`${picked.name} 위치보기, 네이버 플레이스 새 창`} href={placeUrl(picked.place)} target="_blank" rel="noopener noreferrer">
+                <svg aria-hidden="true" width="18" height="22" viewBox="0 0 24 30"><path d="M12 1C6 1 1.5 5.4 1.5 11.2 1.5 18.6 12 29 12 29s10.5-10.4 10.5-17.8C22.5 5.4 18 1 12 1Z" fill="currentColor" /><circle cx="12" cy="11" r="4" fill="#fff" /></svg>
+                {picked.pin} 위치보기
               </a>
             )}
             {tried && !picked && <p className="te-error" role="alert">가까운 지점을 하나 골라 주세요.</p>}

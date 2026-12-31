@@ -40,8 +40,8 @@
 .te-photo { position: relative; margin: 12px 0 0; border-radius: 10px; overflow: hidden; background: #f6e6c9; }
 .te-photo img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
 .te-photo figcaption { position: absolute; left: 10px; bottom: 10px; padding: 4px 10px; border-radius: 6px; background: #2e1a05; color: #fff; font-size: 14px; font-weight: 800; }
-.te-place { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 48px; margin-top: 8px; padding: 0 14px; border: 1.5px solid #cdbda5; border-radius: 10px; font-size: 15px; font-weight: 700; }
-.te-place span { flex: none; color: #087a3b; font-size: 14px; font-weight: 800; }
+.te-place { display: flex; align-items: center; justify-content: center; gap: 7px; min-height: 48px; margin-top: 8px; padding: 0 14px; border: 1.5px solid #cdbda5; border-radius: 10px; color: #087a3b; font-size: 16px; font-weight: 800; }
+.te-place svg { flex: none; }
 .te-done .te-place { margin-top: -8px; }
 .te-when { margin-top: 6px; font-size: 16px; }
 .te-note { margin-top: 10px; font-size: 14px; color: #6b5a45; }
@@ -73,7 +73,7 @@
 .te-done dl { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 12px; padding: 18px 0; border-top: 1.5px solid #2e1a05; border-bottom: 1px solid #e5d9c6; }
 .te-done dt { color: #6b5a45; }
 .te-done dd { font-weight: 800; overflow-wrap: anywhere; }
-.te-callnow { min-height: 60px; border-radius: 12px; background: #ffbd59; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 900; }
+.te-callnow { min-height: 60px; border-radius: 12px; background: #ffbd59; display: flex; align-items: center; justify-content: center; padding: 0 24px; font-size: 16px; font-weight: 800; letter-spacing: -0.03em; white-space: nowrap; }
 
 .te-terms { margin-top: 24px; padding-top: 18px; border-top: 1px solid #e5d9c6; font-size: 14px; color: #6b5a45; }
 
