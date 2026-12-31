@@ -14,19 +14,21 @@ const OFFER = "헬스 10개월 199,000원"
 // 마감일: 2027년 1월 10일 (한국 시간)
 const DEADLINE = Date.UTC(2027, 0, 10)
 
-// tel 이 비어 있는 지점은 전화 버튼이 나오지 않습니다. 사진은 public/images/10th-event/branch-{id}.jpg 입니다. pin 은 지도에 적는 짧은 이름, x, y 는 지도(340×190) 위 핀 끝 위치입니다.
+// tel 이 비어 있는 지점은 전화 버튼이 나오지 않습니다. 사진은 public/images/10th-event/branch-{id}.jpg 입니다. place 는 네이버 플레이스 번호, pin 은 지도에 적는 짧은 이름, x, y 는 지도(340×190) 위 핀 끝 위치입니다.
 const BRANCHES = [
-  { id: "nohyeong", name: "노형점", region: "제주시", pin: "노형점", x: 92, y: 68, tel: "064-805-0799" },
-  { id: "terminal", name: "제주터미널점", region: "제주시", pin: "터미널점", x: 162, y: 42, tel: "0507-1302-0795" },
-  { id: "jungang", name: "제주중앙점", region: "제주시", pin: "중앙점", x: 238, y: 64, tel: "064-803-0790" },
-  { id: "hallim", name: "한림점", region: "서쪽", pin: "한림점", x: 46, y: 100, tel: "064-805-0793" },
-  { id: "edu", name: "영어교육도시점", region: "서쪽", pin: "영어교육도시점", x: 52, y: 148, tel: "0507-1335-0792" },
-  { id: "seohong", name: "서홍점", region: "서귀포", pin: "서홍점", x: 180, y: 146, tel: "0507-1446-0790" },
-  { id: "donghong", name: "동홍점", region: "서귀포", pin: "동홍점", x: 248, y: 128, tel: "0507-1352-0797" },
+  { id: "nohyeong", place: "1485921447", name: "노형점", region: "제주시", pin: "노형점", x: 92, y: 68, tel: "064-805-0799" },
+  { id: "terminal", place: "1161375366", name: "제주터미널점", region: "제주시", pin: "터미널점", x: 162, y: 42, tel: "0507-1302-0795" },
+  { id: "jungang", place: "1840405943", name: "제주중앙점", region: "제주시", pin: "중앙점", x: 238, y: 64, tel: "064-803-0790" },
+  { id: "hallim", place: "1549272067", name: "한림점", region: "서쪽", pin: "한림점", x: 46, y: 100, tel: "064-805-0793" },
+  { id: "edu", place: "1487017214", name: "영어교육도시점", region: "서쪽", pin: "영어교육도시점", x: 52, y: 148, tel: "0507-1335-0792" },
+  { id: "seohong", place: "1647569204", name: "서홍점", region: "서귀포", pin: "서홍점", x: 180, y: 146, tel: "0507-1446-0790" },
+  { id: "donghong", place: "1069617460", name: "동홍점", region: "서귀포", pin: "동홍점", x: 248, y: 128, tel: "0507-1352-0797" },
 ]
 const REGIONS = ["제주시", "서쪽", "서귀포"]
 
 type FbqWindow = Window & { fbq?: (...args: unknown[]) => void }
+
+const placeUrl = (code: string) => `https://m.place.naver.com/place/${code}/home`
 
 function formatPhone(value: string) {
   const d = value.replace(/\D/g, "").slice(0, 11)
@@ -176,13 +178,16 @@ export function TenthEventLanding() {
           <div className="te-done">
             <svg aria-hidden="true" width="64" height="64" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#2E1A05" /><path d="M18 33l10 10 19-21" fill="none" stroke="#FFBD59" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" /></svg>
             <h2 ref={doneRef} tabIndex={-1}>{picked.name}에<br />신청이 접수됐어요</h2>
-            <p>{picked.name}에서 아래 번호로 전화드려 이용 조건과 등록 방법을 안내해 드립니다.</p>
+            <p>2일 이내에 {picked.name}에서 아래 번호로 전화드려 이용 조건과 등록 방법을 안내해 드립니다.</p>
             <dl>
               <dt>이름</dt><dd>{name}</dd>
               <dt>휴대폰</dt><dd>{phone}</dd>
               <dt>이벤트</dt><dd>{OFFER}</dd>
             </dl>
             {picked.tel && <a className="te-callnow" href={`tel:${picked.tel.replace(/-/g, "")}`}>지금 바로 전화하기 {picked.tel}</a>}
+            <a className="te-place" href={placeUrl(picked.place)} target="_blank" rel="noopener noreferrer">
+              {picked.name} 위치·사진 보기 <span>네이버 플레이스</span>
+            </a>
           </div>
         ) : (
           <form onSubmit={handleSubmit} noValidate>
@@ -218,10 +223,16 @@ export function TenthEventLanding() {
                 <figcaption>마인드휘트니스 {picked.name}</figcaption>
               </figure>
             )}
+            {picked && (
+              <a className="te-place" href={placeUrl(picked.place)} target="_blank" rel="noopener noreferrer">
+                {picked.name} 위치·사진 보기 <span>네이버 플레이스</span>
+              </a>
+            )}
             {tried && !picked && <p className="te-error" role="alert">가까운 지점을 하나 골라 주세요.</p>}
             <p className="te-note">공항점과 중문점은 이번 이벤트에 참여하지 않습니다.</p>
 
             <h2 className="te-second">연락드릴 곳을 알려 주세요</h2>
+            <p className="te-when">신청 후 2일 이내에 선택하신 지점에서 전화드립니다.</p>
             <label className="te-field">이름
               <input ref={nameRef} type="text" autoComplete="name" placeholder="홍길동" maxLength={30} value={name} onChange={(e) => setName(e.target.value)} aria-invalid={tried && !okName} />
             </label>

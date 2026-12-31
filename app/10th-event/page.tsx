@@ -1,7 +1,8 @@
 import { Archivo, Gothic_A1 } from "next/font/google"
 import { TenthEventLanding } from "./tenth-event-landing"
 
-const gothic = Gothic_A1({ subsets: ["latin"], weight: ["500", "700", "800", "900"], variable: "--te-kr" })
+// preload 를 끄지 않으면 한글 글꼴 조각 수백 개를 처음부터 모두 받습니다. 끄면 화면에 쓰인 글자만 받습니다.
+const gothic = Gothic_A1({ weight: ["500", "700", "800", "900"], variable: "--te-kr", preload: false })
 const archivo = Archivo({ subsets: ["latin"], weight: ["700", "800"], variable: "--te-num" })
 
 const title = "마인드휘트니스 10주년 | 헬스 10개월 199,000원"
