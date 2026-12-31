@@ -93,7 +93,7 @@
 *   **TEAM MIND 그룹PT (영상 히어로)**
     *   주소: https://mindfitness-online.com/jm-reset
     *   주요 내용: 팀버핏 감성 영상 히어로 + 첫 방문 무료 체험 예약
-    *   GTM: GTM-5VB56Q69 | 픽셀: GTM 태그 내부 포함 (단독 픽셀 미설치) ✅
+    *   픽셀: 1494750866180622 (마인드휘트니스 온라인, PageView) | GTM은 켜지 않음 (GTM-5VB56Q69 안에 예전 픽셀이 있음)
 
 ## 📍 채용 / HR 랜딩페이지 (Recruitment)
 *   **마인드휘트니스 제주(이노플랫) 채용공고**
