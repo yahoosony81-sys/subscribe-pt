@@ -84,8 +84,6 @@ export function DecemberEventModalHallim({
         eventName: "SubmitApplication",
         pathname: window?.location?.pathname || "/caremembership-hallim",
         eventSourceUrl: window?.location?.href || "",
-        phone: formData.phone,
-        name: formData.name,
         eventId,
       }),
     }).catch((err) => console.error("[CAPI] SubmitApplication error:", err))

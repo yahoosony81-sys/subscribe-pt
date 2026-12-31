@@ -81,8 +81,6 @@ export const config = {
     '/nh-:path*',
     // 제주 노형 케어멤버십 랜딩
     '/caremembership-jejusi:path*',
-    // 한림 케어멤버십 랜딩
-    '/caremembership-hallim:path*',
     // 채용공고 (한림점 GTM/CAPI)
     '/recruit-jeju:path*',
     // 도남점 랜딩

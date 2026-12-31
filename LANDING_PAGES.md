@@ -32,6 +32,7 @@
 *   **프리미엄 케어 멤버십 (제주시 - 한림)**
     *   주소: https://mindfitness-online.com/caremembership-hallim
     *   주요 내용: 한림점 프리미엄 케어 멤버십 랜딩페이지 (어반필드 스타일)
+    *   픽셀·CAPI: 1494750866180622 (마인드휘트니스 온라인) | GTM은 켜지 않음
 *   **프로모션 A**
     *   주소: https://mindfitness-online.com/promo-a
 *   **프로모션 B**
