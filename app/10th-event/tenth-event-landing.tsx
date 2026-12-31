@@ -14,15 +14,15 @@ const OFFER = "헬스 10개월 199,000원"
 // 마감일: 2027년 1월 10일 (한국 시간)
 const DEADLINE = Date.UTC(2027, 0, 10)
 
-// tel 이 비어 있는 지점은 전화 버튼이 나오지 않습니다. 사진은 public/images/10th-event/branch-{id}.jpg 입니다. x, y 는 지도(340×190) 위 위치입니다.
+// tel 이 비어 있는 지점은 전화 버튼이 나오지 않습니다. 사진은 public/images/10th-event/branch-{id}.jpg 입니다. pin 은 지도에 적는 짧은 이름, x, y 는 지도(340×190) 위 핀 끝 위치입니다.
 const BRANCHES = [
-  { id: "nohyeong", name: "노형점", region: "제주시", x: 122, y: 64, tel: "064-805-0799" },
-  { id: "terminal", name: "제주터미널점", region: "제주시", x: 168, y: 46, tel: "0507-1302-0795" },
-  { id: "jungang", name: "제주중앙점", region: "제주시", x: 214, y: 60, tel: "064-803-0790" },
-  { id: "hallim", name: "한림점", region: "서쪽", x: 62, y: 90, tel: "064-805-0793" },
-  { id: "edu", name: "영어교육도시점", region: "서쪽", x: 72, y: 142, tel: "0507-1335-0792" },
-  { id: "seohong", name: "서홍점", region: "서귀포", x: 170, y: 138, tel: "0507-1446-0790" },
-  { id: "donghong", name: "동홍점", region: "서귀포", x: 218, y: 130, tel: "0507-1352-0797" },
+  { id: "nohyeong", name: "노형점", region: "제주시", pin: "노형점", x: 92, y: 68, tel: "064-805-0799" },
+  { id: "terminal", name: "제주터미널점", region: "제주시", pin: "터미널점", x: 162, y: 42, tel: "0507-1302-0795" },
+  { id: "jungang", name: "제주중앙점", region: "제주시", pin: "중앙점", x: 238, y: 64, tel: "064-803-0790" },
+  { id: "hallim", name: "한림점", region: "서쪽", pin: "한림점", x: 46, y: 100, tel: "064-805-0793" },
+  { id: "edu", name: "영어교육도시점", region: "서쪽", pin: "영어교육도시점", x: 52, y: 148, tel: "0507-1335-0792" },
+  { id: "seohong", name: "서홍점", region: "서귀포", pin: "서홍점", x: 180, y: 146, tel: "0507-1446-0790" },
+  { id: "donghong", name: "동홍점", region: "서귀포", pin: "동홍점", x: 248, y: 128, tel: "0507-1352-0797" },
 ]
 const REGIONS = ["제주시", "서쪽", "서귀포"]
 
@@ -195,8 +195,8 @@ export function TenthEventLanding() {
               </svg>
               {BRANCHES.map((b) => (
                 <button key={b.id} type="button" className="te-pin" aria-label={b.name} aria-pressed={b.id === branchId} onClick={() => setBranchId(b.id)} style={{ left: `${b.x / 3.4}%`, top: `${b.y / 1.9}%` }}>
-                  <i />
-                  {b.id === branchId && <span>{b.name}</span>}
+                  <svg aria-hidden="true" viewBox="0 0 24 30"><path d="M12 1C6 1 1.5 5.4 1.5 11.2 1.5 18.6 12 29 12 29s10.5-10.4 10.5-17.8C22.5 5.4 18 1 12 1Z" fill="#E02B20" /><circle cx="12" cy="11" r="4" fill="#fff" /></svg>
+                  <span>{b.pin}</span>
                 </button>
               ))}
             </div>

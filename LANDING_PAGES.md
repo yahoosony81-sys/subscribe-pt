@@ -71,7 +71,9 @@
 *   **10주년 본사 이벤트 (헬스 10개월 199,000원)**
     *   주소: https://mindfitness-online.com/10th-event
     *   주요 내용: 제주 7개 지점 공통, 지점 선택 + 상담 신청 (메타 광고 연결용, 선착순 2027-01-10까지)
-    *   상태: 배포 전 — 구글 시트 "한림점199000원회원권 신청서"의 10주년이벤트 탭 연결 (GTM-5VB56Q69 / 픽셀·CAPI는 한림점)
+    *   신청 시트(10주년이벤트 탭): https://docs.google.com/spreadsheets/d/1drUgIJZhPl-uABdsax0aLdv0PKrNwBKepURt4YVs4Hg/edit#gid=20270110
+    *   GTM: GTM-5VB56Q69 | 픽셀·CAPI: 한림점
+    *   상태: 배포 전 (배포 후 테스트 신청 1건 확인 필요)
 *   **프로모션 A (Nike Style)**
     *   주소: https://mindfitness-online.com/promo-a
 *   **프로모션 B (Nike Style)**
