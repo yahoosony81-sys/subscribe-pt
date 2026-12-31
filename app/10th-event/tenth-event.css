@@ -1,0 +1,79 @@
+/* 10주년 이벤트 랜딩 전용 — 모든 규칙은 .te 안에서만 적용됩니다 */
+.te { background: #ffbd59; color: #2e1a05; font-family: var(--te-kr), sans-serif; font-weight: 500; line-height: 1.5; word-break: keep-all; }
+.te button, .te input { font-family: inherit; }
+.te button { cursor: pointer; }
+.te :focus-visible { outline: 3px solid #1b3a8c; outline-offset: 2px; }
+.te h2 { margin: 0; font-size: 25px; font-weight: 900; line-height: 1.3; letter-spacing: -0.02em; scroll-margin-top: 16px; }
+.te h2:focus { outline: none; }
+.te-wrap { min-height: 100vh; }
+.te-pad { padding-inline: 20px; }
+.te-hero { display: block; width: 100%; height: auto; aspect-ratio: 1170 / 861; object-fit: cover; }
+
+.te-offer-body { display: flex; flex-direction: column; gap: 18px; padding-block: 20px 26px; }
+.te-top, .te-facts { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 12px; }
+.te-top { flex-wrap: nowrap; font-size: 15px; font-weight: 800; }
+.te-dday { flex: none; padding: 5px 11px; border-radius: 6px; background: #2e1a05; color: #ffd08a; font-family: var(--te-num), var(--te-kr), sans-serif; }
+.te h1 { margin: 0; display: flex; flex-direction: column; gap: 6px; }
+.te-what { font-size: clamp(32px, 9vw, 48px); font-weight: 900; line-height: 1.15; letter-spacing: -0.03em; }
+.te-price { font-size: clamp(24px, 7vw, 38px); font-weight: 900; white-space: nowrap; line-height: 1; }
+.te-price b { margin-right: 4px; font-family: var(--te-num), sans-serif; font-weight: 800; font-size: clamp(62px, 19.5vw, 104px); line-height: 0.95; letter-spacing: -0.045em; }
+.te-months { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 4px; }
+.te-months span { aspect-ratio: 1; border-radius: 22%; background: #2e1a05; color: #ffbd59; display: grid; place-items: center; font: 700 14px var(--te-num), sans-serif; }
+.te-facts { font-size: 16px; font-weight: 700; }
+
+.te-panel { background: #fff; padding-block: 28px 32px; }
+.te-map { position: relative; aspect-ratio: 340 / 190; margin: 12px 0 14px; }
+.te-map > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.te-pin { position: absolute; width: 44px; height: 44px; margin: -22px 0 0 -22px; display: grid; place-items: center; z-index: 1; }
+.te-pin i { width: 16px; height: 16px; border-radius: 50%; border: 3px solid #2e1a05; background: #fff; }
+.te-pin[aria-pressed="true"] { z-index: 3; }
+.te-pin[aria-pressed="true"] i { width: 24px; height: 24px; background: #ffbd59; }
+.te-pin span { position: absolute; bottom: 38px; left: 50%; transform: translateX(-50%); padding: 4px 10px; border-radius: 6px; background: #2e1a05; color: #fff; font-size: 14px; font-weight: 800; line-height: 1.4; white-space: nowrap; }
+
+.te-regions { display: flex; flex-direction: column; gap: 8px; }
+.te-regions > div { display: flex; align-items: center; gap: 8px; }
+.te-regions > div > span { flex: none; width: 46px; font-size: 14px; font-weight: 700; color: #6b5a45; }
+.te-regions > div > div { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.te-regions button { flex: 1 1 auto; min-height: 48px; padding: 0 6px; border: 1.5px solid #cdbda5; border-radius: 10px; background: #fff; color: #2e1a05; font-size: 15px; font-weight: 700; letter-spacing: -0.03em; white-space: nowrap; }
+.te-regions button[aria-pressed="true"] { background: #2e1a05; border-color: #2e1a05; color: #fff; }
+.te-photo { position: relative; margin: 12px 0 0; border-radius: 10px; overflow: hidden; background: #f6e6c9; }
+.te-photo img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.te-photo figcaption { position: absolute; left: 10px; bottom: 10px; padding: 4px 10px; border-radius: 6px; background: #2e1a05; color: #fff; font-size: 14px; font-weight: 800; }
+.te-note { margin-top: 10px; font-size: 14px; color: #6b5a45; }
+.te-error { margin-top: 8px; font-size: 15px; font-weight: 700; color: #b3261e; }
+
+.te h2.te-second { margin-top: 34px; }
+.te-field { display: flex; flex-direction: column; gap: 6px; margin-top: 14px; font-size: 15px; font-weight: 700; }
+.te-field input { width: 100%; height: 56px; padding: 0 16px; border: 1.5px solid #cdbda5; border-radius: 10px; background: #fff; color: #2e1a05; font-size: 18px; font-weight: 700; }
+.te-field input::placeholder { color: #8a7963; font-weight: 500; }
+.te-field input[aria-invalid="true"] { border-color: #b3261e; }
+.te-agree { display: flex; align-items: center; gap: 10px; min-height: 48px; margin-top: 10px; font-size: 16px; font-weight: 700; cursor: pointer; }
+.te-agree input { flex: none; width: 24px; height: 24px; accent-color: #2e1a05; }
+.te-details { font-size: 14px; color: #6b5a45; }
+.te-details summary { padding: 6px 0 6px 34px; list-style: none; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.te-details summary::-webkit-details-marker { display: none; }
+.te-details p { margin: 4px 0 0 34px; }
+
+/* 신청 버튼: 신청서를 보는 동안 화면 아래에 붙어 있습니다 */
+.te-bar { position: sticky; bottom: 0; z-index: 5; margin-top: 10px; padding: 10px 0 calc(12px + env(safe-area-inset-bottom)); background: #fff; }
+.te-bar > div { display: flex; gap: 8px; }
+.te-bar .te-error { margin: 0 0 8px; }
+.te-bar a { flex: none; width: 84px; height: 60px; border: 1.5px solid #2e1a05; border-radius: 12px; display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 17px; font-weight: 800; }
+.te-bar button { flex: 1; min-width: 0; height: 60px; border-radius: 12px; background: #ffbd59; color: #2e1a05; font-size: 19px; font-weight: 900; letter-spacing: -0.02em; }
+.te-bar button.is-ready { background: #2e1a05; color: #fff; }
+.te-bar button:disabled { background: #e5d9c6; color: #5a4a36; cursor: default; }
+
+.te-done { display: flex; flex-direction: column; gap: 20px; font-size: 17px; }
+.te-done h2 { font-size: 28px; }
+.te-done dl { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 12px; padding: 18px 0; border-top: 1.5px solid #2e1a05; border-bottom: 1px solid #e5d9c6; }
+.te-done dt { color: #6b5a45; }
+.te-done dd { font-weight: 800; overflow-wrap: anywhere; }
+.te-callnow { min-height: 60px; border-radius: 12px; background: #ffbd59; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 900; }
+
+.te-terms { margin-top: 24px; padding-top: 18px; border-top: 1px solid #e5d9c6; font-size: 14px; color: #6b5a45; }
+
+/* 태블릿·컴퓨터: 가운데 한 줄로 */
+@media (min-width: 600px) {
+  .te-wrap { max-width: 520px; margin: 0 auto; background: #fff; }
+  .te-offer { background: #ffbd59; }
+}

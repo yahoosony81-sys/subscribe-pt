@@ -17,7 +17,7 @@ export type BranchConfig = {
 //    4. proxy.ts matcher 배열에 경로 추가
 // ──────────────────────────────────────────────────────────────
 const TOKEN_MAP: Array<{ prefixes: string[]; tokenEnvKey: string; name: string }> = [
-  { prefixes: ['/hl-', '/caremembership-hallim', '/jm-reset', '/recruit-jeju'], tokenEnvKey: 'HL_ACCESS_TOKEN', name: '한림점' },
+  { prefixes: ['/hl-', '/caremembership-hallim', '/jm-reset', '/recruit-jeju', '/10th-event'], tokenEnvKey: 'HL_ACCESS_TOKEN', name: '한림점' },
   { prefixes: ['/nh-', '/caremembership-jejusi'], tokenEnvKey: 'NH_ACCESS_TOKEN', name: '노형점' },
   { prefixes: ['/dn-', '/promo-bodychallenge', '/donam-july-promo'], tokenEnvKey: 'DN_ACCESS_TOKEN', name: '도남점' },
   { prefixes: ['/mg-'], tokenEnvKey: 'MG_ACCESS_TOKEN', name: '부산명지점' },
@@ -102,7 +102,6 @@ export async function sendPageViewCAPI({
         },
       },
     ],
-    test_event_code: 'TEST24788', // 메타 이벤트 테스트 코드
   };
 
   const apiUrl = `https://graph.facebook.com/v21.0/${pixelId}/events?access_token=${accessToken}`;
@@ -197,7 +196,6 @@ export async function sendCustomEventCAPI({
         },
       },
     ],
-    test_event_code: 'TEST24788', // 메타 이벤트 테스트 코드
   };
 
   const apiUrl = `https://graph.facebook.com/v21.0/${pixelId}/events?access_token=${accessToken}`;
