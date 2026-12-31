@@ -159,17 +159,14 @@ export function TenthEventLanding() {
         <img className="te-hero" src="/images/10th-event/hero.jpg" width={1170} height={861} alt="한쪽 무릎을 꿇고 스트레칭 자세를 취한 마인드휘트니스 코치 두 명" fetchPriority="high" />
         <div className="te-pad te-offer-body">
           <div className="te-top">
-            <p>마인드휘트니스 10주년 본사 이벤트</p>
+            <p className="te-title">마인드휘트니스 10주년 감사 이벤트</p>
             <p className="te-dday">{dday}</p>
           </div>
           <h1>
             <span className="te-what">헬스 10개월</span>
             <span className="te-price"><b>199,000</b>원</span>
           </h1>
-          <div className="te-months" aria-hidden="true">
-            {Array.from({ length: 10 }, (_, i) => <span key={i}>{i + 1}</span>)}
-          </div>
-          <div className="te-facts"><span>한 달에 19,900원꼴</span><span>선착순 · 1월 10일까지</span></div>
+          <div className="te-facts"><span>한 달에 19,900원꼴</span><span>1월 10일까지</span></div>
         </div>
       </section>
 
@@ -266,7 +263,7 @@ export function TenthEventLanding() {
           </form>
         )}
 
-        <p className="te-terms">마인드휘트니스 10주년 기념 본사 이벤트 · {OFFER} · 선착순 1월 10일까지. 포함·제외 조건 등 세부 내용은 선택하신 지점에서 상담할 때 안내해 드립니다.</p>
+        <p className="te-terms">마인드휘트니스 10주년 기념 감사 이벤트 · {OFFER} · 선착순 1월 10일까지. 포함·제외 조건 등 세부 내용은 선택하신 지점에서 상담할 때 안내해 드립니다.</p>
       </section>
     </div>
   )
