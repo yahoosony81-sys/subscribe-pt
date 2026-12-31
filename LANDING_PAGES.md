@@ -68,11 +68,11 @@
     *   주요 내용: 제주시 노형점 케어 멤버십 랜딩페이지 (어반필드 스타일)
 
 ## 📍 통합/기타 프로모션
-*   **10주년 본사 이벤트 (헬스 10개월 199,000원)**
+*   **10주년 감사 이벤트 (헬스 10개월 199,000원)**
     *   주소: https://mindfitness-online.com/10th-event
     *   주요 내용: 제주 7개 지점 공통, 지점 선택 + 상담 신청 (메타 광고 연결용, 선착순 2027-01-10까지)
     *   신청 시트(10주년이벤트 탭): https://docs.google.com/spreadsheets/d/1drUgIJZhPl-uABdsax0aLdv0PKrNwBKepURt4YVs4Hg/edit#gid=20270110
-    *   GTM: GTM-5VB56Q69 | 픽셀·CAPI: 한림점
+    *   GTM·픽셀·CAPI: 연결 안 함 (한림점 새 픽셀이 만들어지면 연결. 기존 931401023110366 은 쓰지 않음)
     *   상태: 배포 전 (배포 후 테스트 신청 1건 확인 필요)
 *   **프로모션 A (Nike Style)**
     *   주소: https://mindfitness-online.com/promo-a

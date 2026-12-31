@@ -87,8 +87,6 @@ export const config = {
     '/jm-reset:path*',
     // 채용공고 (한림점 GTM/CAPI)
     '/recruit-jeju:path*',
-    // 10주년 본사 이벤트 (한림점 GTM/CAPI)
-    '/10th-event:path*',
     // 도남점 랜딩
     '/dn-:path*',
     // 도남점 바디챌린지
