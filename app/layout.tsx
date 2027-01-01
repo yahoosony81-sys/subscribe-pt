@@ -28,6 +28,20 @@ export default function RootLayout({
   return (
     <html lang="ko">
       <head>
+        <script
+          async
+          src="https://www.googletagmanager.com/gtag/js?id=AW-18669554749"
+        />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              window.dataLayer = window.dataLayer || [];
+              function gtag(){dataLayer.push(arguments);}
+              gtag('js', new Date());
+              gtag('config', 'AW-18669554749');
+            `,
+          }}
+        />
       </head>
       <body className={`${notoSansKr.variable} font-sans antialiased`}>
         <GtmProvider />

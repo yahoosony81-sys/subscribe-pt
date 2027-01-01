@@ -26,7 +26,10 @@ const BRANCHES = [
 ]
 const REGIONS = ["제주시", "서쪽", "서귀포"]
 
-type FbqWindow = Window & { fbq?: (...args: unknown[]) => void }
+type TrackingWindow = Window & {
+  fbq?: (...args: unknown[]) => void
+  gtag?: (...args: unknown[]) => void
+}
 type UtmParams = {
   utm_source: string
   utm_medium: string
@@ -69,6 +72,7 @@ export function TenthEventLanding() {
   const agreeRef = useRef<HTMLInputElement>(null)
   const doneRef = useRef<HTMLHeadingElement>(null)
   const utmRef = useRef<UtmParams>(EMPTY_UTM)
+  const convertedRef = useRef(false)
 
   useEffect(() => {
     const kst = new Date(Date.now() + 9 * 3600e3)
@@ -113,7 +117,7 @@ export function TenthEventLanding() {
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
-    if (sending || closed) return
+    if (sending || done || closed) return
     if (!picked || !ready) {
       setTried(true)
       if (!picked) {
@@ -159,14 +163,20 @@ export function TenthEventLanding() {
       return
     }
 
-    // 신청 전송이 끝난 뒤에만 Lead를 보냅니다. 브라우저와 서버가 같은 eventId를 써서 한 건으로 집계됩니다.
-    // 개인정보 동의 문구에 메타 제공이 없으므로 이름과 전화번호는 메타로 보내지 않습니다.
+    // 신청 전송이 끝난 뒤에만 Lead와 구글 애즈 전환을 보냅니다. 브라우저와 서버가 같은 eventId를 써서 한 건으로 집계됩니다.
+    // 개인정보 동의 문구에 광고 매체 제공이 없으므로 이름과 전화번호는 보내지 않습니다.
     const eventId =
       typeof crypto !== "undefined" && typeof crypto.randomUUID === "function"
         ? crypto.randomUUID()
         : `${Date.now()}-${Math.random().toString(36).slice(2)}`
     const leadData = { content_name: "헬스 10개월 199000원", branch: picked.name }
-    ;(window as FbqWindow).fbq?.("track", "Lead", leadData, { eventID: eventId })
+    ;(window as TrackingWindow).fbq?.("track", "Lead", leadData, { eventID: eventId })
+    if (!convertedRef.current) {
+      convertedRef.current = true
+      ;(window as TrackingWindow).gtag?.("event", "conversion", {
+        send_to: "AW-18669554749/onS5CPHq_9kdEL2Yq8ZF",
+      })
+    }
     fetch("/api/capi", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
