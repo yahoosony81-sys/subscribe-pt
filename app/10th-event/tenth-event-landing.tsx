@@ -27,6 +27,19 @@ const BRANCHES = [
 const REGIONS = ["제주시", "서쪽", "서귀포"]
 
 type FbqWindow = Window & { fbq?: (...args: unknown[]) => void }
+type UtmParams = {
+  utm_source: string
+  utm_medium: string
+  utm_campaign: string
+  utm_content: string
+}
+
+const EMPTY_UTM: UtmParams = {
+  utm_source: "",
+  utm_medium: "",
+  utm_campaign: "",
+  utm_content: "",
+}
 
 const placeUrl = (code: string) => `https://m.place.naver.com/place/${code}/home`
 
@@ -55,11 +68,20 @@ export function TenthEventLanding() {
   const phoneRef = useRef<HTMLInputElement>(null)
   const agreeRef = useRef<HTMLInputElement>(null)
   const doneRef = useRef<HTMLHeadingElement>(null)
+  const utmRef = useRef<UtmParams>(EMPTY_UTM)
 
   useEffect(() => {
     const kst = new Date(Date.now() + 9 * 3600e3)
     const today = Date.UTC(kst.getUTCFullYear(), kst.getUTCMonth(), kst.getUTCDate())
     setDaysLeft(Math.round((DEADLINE - today) / 864e5))
+
+    const params = new URLSearchParams(window.location.search)
+    utmRef.current = {
+      utm_source: params.get("utm_source")?.trim() ?? "",
+      utm_medium: params.get("utm_medium")?.trim() ?? "",
+      utm_campaign: params.get("utm_campaign")?.trim() ?? "",
+      utm_content: params.get("utm_content")?.trim() ?? "",
+    }
   }, [])
 
   useEffect(() => {
@@ -109,6 +131,7 @@ export function TenthEventLanding() {
 
     setSending(true)
     setSendError("")
+    const utm = utmRef.current
     try {
       await fetch(GOOGLE_SHEET_URL, {
         method: "POST",
@@ -122,6 +145,10 @@ export function TenthEventLanding() {
           program: `10주년 이벤트 ${OFFER}`,
           preferredTime: "",
           message: "",
+          utm_source: utm.utm_source,
+          utm_medium: utm.utm_medium,
+          utm_campaign: utm.utm_campaign,
+          utm_content: utm.utm_content,
           timestamp: new Date().toISOString(),
         }),
       })
@@ -134,7 +161,10 @@ export function TenthEventLanding() {
 
     // 신청 전송이 끝난 뒤에만 Lead를 보냅니다. 브라우저와 서버가 같은 eventId를 써서 한 건으로 집계됩니다.
     // 개인정보 동의 문구에 메타 제공이 없으므로 이름과 전화번호는 메타로 보내지 않습니다.
-    const eventId = crypto.randomUUID()
+    const eventId =
+      typeof crypto !== "undefined" && typeof crypto.randomUUID === "function"
+        ? crypto.randomUUID()
+        : `${Date.now()}-${Math.random().toString(36).slice(2)}`
     const leadData = { content_name: "헬스 10개월 199000원", branch: picked.name }
     ;(window as FbqWindow).fbq?.("track", "Lead", leadData, { eventID: eventId })
     fetch("/api/capi", {
